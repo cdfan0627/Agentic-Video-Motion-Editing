@@ -1,0 +1,27 @@
+Agentic Video Motion Editing with Point Tracks
+
+This repository includes code adapted from Go-with-the-Track
+(https://github.com/Eyeline-Labs/Go-with-the-Track), licensed under the
+Apache License 2.0. v2v/pipeline_v2v.py modifies three of its pipeline
+units for video-to-video generation: MyWanVideoUnit_InputVideoEmbedder,
+WanVideoUnit_MyControlVAE and WanVideoUnit_MyControlTrack.
+
+Parts of physics mode are adapted from 4DCodeBench
+(https://github.com/4DCodeBench/4DCodeBench). The files taken from it, in
+prompts/physics/ and physics_checker/, belong to its authors and are not
+covered by the Apache License 2.0 of this repository.
+
+The LoRA weights (https://huggingface.co/fansam39/agentic-motion-editing)
+were trained on top of the Go-with-the-Track 480P checkpoints and
+Wan2.2-T2V-A14B (https://github.com/Wan-Video/Wan2.2). Both are licensed
+under the Apache License 2.0.
+
+The setup scripts download the following from their official sources.
+Each is distributed under its own license:
+- Go-with-the-Track
+- Wan2.2
+- SAM 3
+- AllTracker
+- ViPE
+- Depth Pro 2
+- Blender

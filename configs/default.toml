@@ -1,0 +1,71 @@
+runs_dir = "runs"
+timeout_sec = 21600
+
+[defaults]
+agent = "codex"
+review_rounds = 1
+
+[agents.codex]
+executable = "codex"
+model = "gpt-6.2-astra"
+effort = "ultra"
+home_files = [[".codex/auth.json", "~/.codex/auth.json"]]
+passthrough_env = ["OPENAI_API_KEY", "CODEX_API_KEY"]
+read_only = []
+
+[agents.codex.env]
+
+[agents.claude]
+executable = "claude"
+model = "claude-fable-5-2"
+effort = "max"
+home_files = [[".claude/.credentials.json", "~/.claude/.credentials.json"]]
+passthrough_env = ["ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"]
+read_only = []
+
+[agents.claude.env]
+BASH_MAX_TIMEOUT_MS = "21600000"
+DISABLE_AUTOUPDATER = "1"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
+ENABLE_CLAUDEAI_MCP_SERVERS = "false"
+
+[sandbox]
+enabled = true
+connect_ports = [443]
+system_ro = ["/usr", "/etc", "/bin", "/sbin", "/lib", "/lib64", "/run/systemd/resolve", "/sys"]
+system_rw = ["/dev", "/proc"]
+
+[tools]
+python = "third_party/envs/tools/bin/python"
+sam3_repo = "third_party/sam3"
+sam3_checkpoint = "checkpoints/sam3.1/sam3.1_multiplex.pt"
+alltracker_repo = "third_party/alltracker"
+alltracker_checkpoint = "checkpoints/alltracker/alltracker.pth"
+vipe_repo = "third_party/vipe"
+vipe_python = "third_party/envs/vipe/bin/python"
+model_cache = "checkpoints/model_cache"
+cuda_home = "/usr/local/cuda-12.8"
+read_only = []
+
+[tools.env]
+
+[physics]
+python = "third_party/envs/graphics/bin/python"
+blender = "third_party/blender"
+blender_docs = "third_party/blender-docs"
+physics_timeout_sec = 3600
+read_only = []
+
+[physics.env]
+OMP_NUM_THREADS = "4"
+MAX_JOBS = "4"
+
+[generator]
+python = "third_party/envs/generator/bin/python"
+gwt_repo = "third_party/Go-with-the-Track"
+checkpoints = "checkpoints/Go-with-the-Track"
+lora_dir = "checkpoints/lora"
+step = 1300
+offload = "auto"
+offload_below_gib = 80
+timeout_sec = 14400

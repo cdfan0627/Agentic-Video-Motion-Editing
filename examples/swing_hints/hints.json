@@ -1,0 +1,41 @@
+{
+  "coordinates": "original video pixels; x right, y down; (0, 0) is the top-left corner of the top-left pixel",
+  "hints": [
+    {
+      "id": "h1",
+      "label": "hint_1",
+      "targets": [
+        {
+          "frame": 0,
+          "x": 271.63,
+          "y": 227.95
+        },
+        {
+          "frame": 19,
+          "x": 376.0,
+          "y": 206.0
+        },
+        {
+          "frame": 26,
+          "x": 530.0,
+          "y": 184.3
+        },
+        {
+          "frame": 31,
+          "x": 640.0,
+          "y": 270.8
+        },
+        {
+          "frame": 35,
+          "x": 728.0,
+          "y": 401.2
+        },
+        {
+          "frame": 48,
+          "x": 755.0,
+          "y": 413.0
+        }
+      ]
+    }
+  ]
+}
