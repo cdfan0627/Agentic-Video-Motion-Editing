@@ -9,7 +9,7 @@
 <sup>1</sup>National Yang Ming Chiao Tung University &nbsp; <sup>2</sup>University of Waterloo<br>
 <sup>3</sup>Adobe Research &nbsp; <sup>4</sup>University of Maryland, College Park
 
-[Project Page](https://agentic-video-motion-editing.github.io/) | [Paper](#)
+[Project Page](https://agentic-video-motion-editing.github.io/) | [Paper](https://arxiv.org/abs/2612.17336)
 
 <img src="assets/teaser.webp" width="100%" alt="Motion edits, user hints, physics and in-context motion examples">
 
@@ -324,7 +324,7 @@ enabled = false
 @article{fan2026agentic,
   title   = {Agentic Video Motion Editing with Point Tracks},
   author  = {Fan, Cheng-De and Shan, Mian-Heng and Lee, Ming-Lun and Wu, Kun-Ru and Tseng, Yu-Chee and Lee, Yao-Chih and Huang, Jia-Bin and Liu, Yu-Lun},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.17336},
   year    = {2026}
 }
 ```
