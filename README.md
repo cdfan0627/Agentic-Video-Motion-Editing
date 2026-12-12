@@ -11,13 +11,13 @@
 
 [Project Page](https://agentic-video-motion-editing.github.io/) | [Paper](https://arxiv.org/abs/2612.17336)
 
-<img src="assets/teaser.webp" width="100%" alt="Motion edits, user hints, physics and in-context motion examples">
+<img src="assets/teaser.webp" width="100%" alt="Motion edits, user hints, physics and motion references">
 
 </div>
 
 A coding agent writes point tracks for a motion edit, and a track-conditioned video-to-video model carries them out.
 The agent measures the motion in the video as **source tracks** and writes code that turns them into **target tracks** for the edit. Our video-to-video model then renders the edited video from the input video and both sets of tracks. A fresh agent session reviews the result and has the tracks fixed when needed.
-Besides the prompt, an edit can take **user hints**, an **in-context motion example**, or a **physics simulation** for complex physical interactions.
+Besides the prompt, an edit can take **user hints**, a **motion reference**, or a **physics simulation** for complex physical interactions.
 
 ## Installation
 
@@ -114,7 +114,7 @@ python run.py --video examples/swing_hints/video.mp4 --prompt-file examples/swin
 
 A hint pins one physical point to positions at a few frames, as sparse target tracks. The agent fills in the rest of the motion. You can place hints in the web UI's hint editor. The file format is under Details.
 
-### In-context motion example
+### Motion reference
 
 ```bash
 python run.py --video examples/dance_context/video.mp4 --prompt-file examples/dance_context/prompt.txt \
@@ -160,7 +160,7 @@ Open http://127.0.0.1:7860.
    - To start later in the video, set the start time and click **Cut clip from start time**.
 2. Optionally pick a mode:
    - **User hints:** click where a point must be at a chosen frame.
-   - **In-context motion example:** upload a context video.
+   - **Motion reference:** upload a context video.
    - **Complex physical interaction:** tick the box.
 3. Optionally change the agent, the model and the reasoning effort under **Agent and generation**.
 4. Click **Run**.
@@ -201,7 +201,7 @@ The UI has no authentication. On a remote machine, forward the port with `ssh -L
 | `--prompt` / `--prompt-file` | | the edit prompt |
 | `--start` | `0` | start time in the input video, in seconds |
 | `--hints` | | hints file (user hints mode) |
-| `--context-video`, `--context-note` | | context video and what to take from it (in-context mode) |
+| `--context-video`, `--context-note` | | context video and what to take from it (motion reference mode) |
 | `--physics` | | physics mode |
 | `--agent`, `--model`, `--effort` | `codex`, `gpt-6.2-astra`, `ultra` | agent CLI (`codex` or `claude`), any model it can run and any effort level the model supports |
 | `--review-rounds` | `1` | review and fix rounds after the first video; `0` turns the review off; not used in physics mode |

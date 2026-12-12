@@ -330,7 +330,7 @@ def build() -> gr.Blocks:
                         undo = gr.Button("Undo last point")
                         clear = gr.Button("Clear hints")
                     hint_list = gr.Markdown(hints_summary(EMPTY_HINTS))
-                with gr.Accordion("In-context motion example (optional)", open=False):
+                with gr.Accordion("Motion reference (optional)", open=False):
                     context_video = gr.Video(label="Video that shows the motion to imitate", sources=["upload"])
                     context_note = gr.Textbox(label="What to take from it", lines=2)
                 physics = gr.Checkbox(label="Complex physical interaction: reconstruct the scene in Blender and "
